@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVE MATCH — Two-Phone Multiplayer Relationship Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'game/css/style.css' %}" />
+</head>
+<body>
+  <div id="hearts-bg" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="brand-header">
+      <h1>LOVE MATCH</h1>
+      <p class="tagline">Two phones. Five challenges. One memory. ♥</p>
+    </header>
+
+    <!-- HOME: CREATE OR JOIN -->
+    <section id="screen-home" class="card active">
+      <h2>Begin Your Journey</h2>
+      <p class="subtext">Create a private room on your phone and share the code with your partner to play together live.</p>
+      <label for="player-name">Your Name</label>
+      <input id="player-name" type="text" placeholder="Enter your name" maxlength="50" />
+      <button type="button" id="btn-create" class="btn btn-primary">Create a Room ♥</button>
+      <div class="divider"><span>or join your partner</span></div>
+      <input id="join-code" type="text" placeholder="Enter Room Code (e.g. LUV520)" maxlength="8" />
+      <button type="button" id="btn-join" class="btn btn-secondary">Join a Room</button>
+      <p id="home-err" class="error-msg"></p>
+    </section>
+
+    <!-- WAIT / LOBBY -->
+    <section id="screen-wait" class="card">
+      <div class="waiting-box">
+        <span class="waiting-heart">♥</span>
+        <h2 id="wait-title">Waiting for Partner...</h2>
+        <div id="wait-code-box" class="room-code-badge hidden"></div>
+        <p class="subtext" id="wait-sub"></p>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY -->
+    <section id="screen-game" class="card">
+      <div class="stage-badges" id="stage-badges">
+        <span class="stage-dot" data-r="1">Know Me</span>
+        <span class="stage-dot" data-r="2">Perfect</span>
+        <span class="stage-dot" data-r="3">Ring</span>
+        <span class="stage-dot" data-r="4">Funny</span>
+        <span class="stage-dot" data-r="5">Heart</span>
+      </div>
+      <div class="round-pill" id="round-pill">Round 1 of 5</div>
+      <h2 id="round-title">Know Me</h2>
+      <p class="subtext" id="round-sub"></p>
+      <div id="game-body"></div>
+      <p id="game-err" class="error-msg"></p>
+    </section>
+
+    <!-- ROUND 3 RING REVEAL (BEFORE FINAL RESULTS) -->
+    <section id="screen-ring" class="card">
+      <div style="text-align:center;">
+        <div class="round-pill">Round 3 Ring Reveal</div>
+        <h2 id="ring-title">Ring Found! 💍</h2>
+        <p class="subtext" id="ring-sub"></p>
+        <div class="timer-pill" id="ring-timer">Final Result in 30s</div>
+        <div class="ring-stage" id="ring-stage"></div>
+        <div class="btn-row" id="ring-finder-btns">
+          <button type="button" class="btn btn-secondary" id="btn-ring-replay">Replay Ring ♥</button>
+          <button type="button" class="btn btn-primary" id="btn-show-results">Show Result ♥</button>
+        </div>
+        <div id="ring-other-btns" class="hidden">
+          <button type="button" class="btn btn-primary" id="btn-show-results-other">Show Result ♥</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL RESULTS -->
+    <section id="screen-results" class="card">
+      <div class="round-pill">Final Compatibility Result</div>
+      <div style="text-align:center;"><span class="rounds-pill-summary">5 / 5 Rounds Completed</span></div>
+      <h2 style="text-align:center;" id="res-cat">Marriage Match</h2>
+      <div class="score-circle">
+        <span id="res-total">0</span><small>/100</small>
+      </div>
+      <p id="res-players" style="text-align:center;font-weight:700;color:var(--burgundy);margin-bottom:6px;"></p>
+      <p id="res-msg" class="subtext" style="text-align:center;"></p>
+      <div class="breakdown-list" id="res-breakdown"></div>
+      <div class="notes-card" id="res-notes"></div>
+      <p style="font-size:0.76rem;color:var(--muted);text-align:center;margin-bottom:12px;">Playful game labels for fun — not real-life predictions.</p>
+      <button type="button" id="btn-replay" class="btn btn-primary">Play Again (Fresh Questions) ♥</button>
+    </section>
+  </main>
+
+  <script src="{% static 'game/js/app.js' %}"></script>
+</body>
+</html>
