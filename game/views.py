@@ -3,6 +3,7 @@ import random
 import string
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
 from .models import GameRoom
@@ -124,6 +125,7 @@ def _serialize_room(room, role):
     return data
 
 
+@ensure_csrf_cookie
 def index(request):
     return render(request, "game/index.html")
 
