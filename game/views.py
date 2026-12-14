@@ -1,7 +1,7 @@
 import json
 import random
 import string
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
@@ -514,3 +514,13 @@ def replay_game(request, code):
     room.save()
     return JsonResponse(_serialize_room(room, role))
     
+
+def service_worker(request):
+    js = '''self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(fetch(e.request));
+});
+'''
+    return HttpResponse(js, content_type="application/javascript")

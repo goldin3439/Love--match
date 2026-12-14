@@ -3,6 +3,7 @@ from . import views
 
 urlpatterns = [
     path("", views.index, name="index"),
+    path("sw.js", views.service_worker, name="service_worker"),
     path("api/room/create/", views.create_room, name="create_room"),
     path("api/room/join/", views.join_room, name="join_room"),
     path("api/room/<str:code>/state/", views.room_state, name="room_state"),
