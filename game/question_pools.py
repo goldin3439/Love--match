@@ -29,72 +29,150 @@ R1_POOL = [
     {"id": "r1_28", "q": "What do I value most in a partner?", "opts": ["Loyalty", "Humor", "Kindness", "Honesty"]},
     {"id": "r1_29", "q": "What is my dream weekend activity?", "opts": ["Road Trip", "Beach Evening", "Movie Marathon", "Cooking Together"]},
     {"id": "r1_30", "q": "What small gesture melts me instantly?", "opts": ["Forehead Kiss", "Holding Hands", "Surprise Text", "Saving Last Bite"]},
+    {"id": "r1_31", "q": "What is my favorite breakfast?", "opts": ["Dosa & Chutney", "Pancakes", "Bread & Omelette", "Idli Sambar"]},
+    {"id": "r1_32", "q": "Which social media app do I open most?", "opts": ["Instagram", "YouTube", "WhatsApp", "Snapchat"]},
+    {"id": "r1_33", "q": "What is my biggest weakness?", "opts": ["Overthinking", "Sleeping Late", "Buying Snacks", "Forgiving Fast"]},
+    {"id": "r1_34", "q": "What outfit do I feel best in?", "opts": ["Comfy Hoodie", "Traditional Wear", "Casual Jeans", "Formal Dress"]},
+    {"id": "r1_35", "q": "How do I prefer to apologize?", "opts": ["Warm Hug", "Long Sweet Text", "Buying Food", "Saying Sorry Directly"]},
+    {"id": "r1_36", "q": "What is my favorite cold drink?", "opts": ["Cold Coffee", "Mango Shake", "Lemon Soda", "Chocolate Shake"]},
+    {"id": "r1_37", "q": "Which seat do I pick in a car?", "opts": ["Front Passenger", "Driver Seat", "Window Back", "Any Seat Near You"]},
+    {"id": "r1_38", "q": "What makes me laugh the hardest?", "opts": ["Silly Memes", "Your Jokes", "Funny Videos", "Old Embarrassing Stories"]},
+    {"id": "r1_39", "q": "What is my hidden talent?", "opts": ["Cooking", "Singing", "Giving Advice", "Making People Laugh"]},
+    {"id": "r1_40", "q": "Which festival do I enjoy most?", "opts": ["Diwali", "Eid", "Christmas", "Onam"]},
+    {"id": "r1_41", "q": "What do I check first when I wake up?", "opts": ["Your Messages", "The Time", "Instagram", "Missed Calls"]},
+    {"id": "r1_42", "q": "What is my favorite pizza topping?", "opts": ["Extra Cheese", "Paneer / Chicken", "Mushroom", "Corn & Jalapeno"]},
+    {"id": "r1_43", "q": "How do I act when I am jealous?", "opts": ["Go Quiet", "Give Short Replies", "Tease Back", "Say It Directly"]},
+    {"id": "r1_44", "q": "What kind of date makes me happiest?", "opts": ["Street Food Walk", "Candlelight Dinner", "Long Bike/Car Ride", "Cozy Home Movie"]},
+    {"id": "r1_45", "q": "What is my favorite chocolate?", "opts": ["Dairy Milk", "KitKat", "Ferrero Rocher", "Dark Chocolate"]},
+    {"id": "r1_46", "q": "What scares me more?", "opts": ["Cockroaches", "Heights", "Darkness", "Losing Loved Ones"]},
+    {"id": "r1_47", "q": "How long do I take to get ready?", "opts": ["10 Minutes", "30 Minutes", "1 Hour", "Depends on Mood"]},
+    {"id": "r1_48", "q": "What is my favorite kind of hug?", "opts": ["Long Tight Hug", "Back Hug", "Surprise Hug", "Sleepy Cuddle"]},
+    {"id": "r1_49", "q": "Which hobby would I love to learn?", "opts": ["Photography", "Guitar / Piano", "Baking", "Dancing"]},
+    {"id": "r1_50", "q": "What is my go-to mood booster song vibe?", "opts": ["Romantic Hindi/Malayalam", "Upbeat Pop", "90s Classics", "Soft Acoustic"]},
+    {"id": "r1_51", "q": "What do I usually order at a cafe?", "opts": ["Cappuccino", "Iced Latte", "Hot Chocolate", "Brownie Shake"]},
+    {"id": "r1_52", "q": "What is my favorite photo memory?", "opts": ["Candid Laugh", "Mirror Selfie", "Sunset Together", "Travel Picture"]},
+    {"id": "r1_53", "q": "Which chore do I dislike most?", "opts": ["Washing Dishes", "Folding Clothes", "Cleaning Room", "Waking Early"]},
+    {"id": "r1_54", "q": "What is my dream house feature?", "opts": ["Cozy Balcony", "Big Kitchen", "Garden Swing", "Home Theater"]},
+    {"id": "r1_55", "q": "How do I handle stress?", "opts": ["Talk to You", "Take a Nap", "Eat Comfort Food", "Listen to Music"]},
+    {"id": "r1_56", "q": "What is my favorite sweet treat?", "opts": ["Payasam / Kheer", "Jalebi", "Chocolate Cake", "Donut"]},
+    {"id": "r1_57", "q": "Which superpower would I pick?", "opts": ["Teleportation", "Mind Reading", "Time Travel", "Invisibility"]},
+    {"id": "r1_58", "q": "What is my favorite thing to shop for?", "opts": ["Clothes", "Shoes", "Perfumes", "Snacks"]},
+    {"id": "r1_59", "q": "What kind of surprise would shock me?", "opts": ["Midnight Cake", "Unexpected Visit", "Love Video", "Gift Box"]},
+    {"id": "r1_60", "q": "What is my favorite nickname from you?", "opts": ["Baby", "Jaan", "Cutie", "My Own Special Name"]},
 ]
 
 R2_OPTION_CARDS = [
-    {"id": "first_trip", "icon": "💍", "label": "First Trip", "vars": [
+    {"id": "first_trip", "icon": "??", "label": "First Trip", "vars": [
         {"q": "Where should we go after marriage first?", "opts": ["Kerala", "Goa", "Maldives", "Paris"]},
         {"q": "Best first getaway together?", "opts": ["Hill Station", "Beach Resort", "Lake House", "City"]},
+        {"q": "First road trip destination?", "opts": ["Munnar", "Ooty", "Coorg", "Wayanad"]},
+        {"q": "Best 3-day mini vacation?", "opts": ["Udaipur", "Alleppey", "Pondicherry", "Rishikesh"]},
+        {"q": "Dream international first trip?", "opts": ["Thailand", "Singapore", "Dubai", "Turkey"]},
     ]},
-    {"id": "surprise_trip", "icon": "✈️", "label": "Surprise Trip", "vars": [
+    {"id": "surprise_trip", "icon": "??", "label": "Surprise Trip", "vars": [
         {"q": "Where should we go as a surprise trip?", "opts": ["England", "London", "Goa", "Delhi"]},
         {"q": "Pick a surprise weekend city:", "opts": ["Mumbai", "Jaipur", "Kochi", "Bengaluru"]},
+        {"q": "Best surprise mountain spot?", "opts": ["Manali", "Shimla", "Darjeeling", "Leh"]},
+        {"q": "Surprise island escape?", "opts": ["Andaman", "Lakshadweep", "Sri Lanka", "Phuket"]},
+        {"q": "Surprise staycation vibe?", "opts": ["Treehouse", "Houseboat", "Luxury Tent", "Beach Villa"]},
     ]},
-    {"id": "honeymoon", "icon": "🌴", "label": "Honeymoon", "vars": [
+    {"id": "honeymoon", "icon": "??", "label": "Honeymoon", "vars": [
         {"q": "Where should we go for our honeymoon?", "opts": ["Switzerland", "Bali", "Kashmir", "Maldives"]},
         {"q": "Dream honeymoon stay?", "opts": ["Water Villa", "Mountain Cabin", "Luxury Hotel", "Cottage"]},
+        {"q": "Best honeymoon activity?", "opts": ["Sunset Cruise", "Candlelight Beach", "Snow Walk", "Couple Spa"]},
+        {"q": "How long should our honeymoon be?", "opts": ["5 Days", "1 Week", "10 Days", "2 Weeks"]},
+        {"q": "Honeymoon packing priority?", "opts": ["Matching Outfits", "Camera", "Snacks", "Sunglasses"]},
     ]},
-    {"id": "what_to_do", "icon": "🌅", "label": "What to Do", "vars": [
+    {"id": "what_to_do", "icon": "??", "label": "What to Do", "vars": [
         {"q": "What would we love to do together first?", "opts": ["Eat", "Music", "Movie Watching", "Sunrise"]},
         {"q": "Best free-evening plan?", "opts": ["Long Walk", "Cooking", "Stargazing", "Cafe"]},
+        {"q": "Best rainy day activity together?", "opts": ["Chai & Pakora", "Board Games", "Cuddle & Movie", "Long Drive"]},
+        {"q": "Best morning routine together?", "opts": ["Coffee on Balcony", "Morning Walk", "Cooking Breakfast", "Sleeping Extra"]},
+        {"q": "Funniest date idea?", "opts": ["Bowling", "Arcade Games", "Karaoke", "Cooking Challenge"]},
     ]},
-    {"id": "date_game", "icon": "🎮", "label": "Date Game", "vars": [
+    {"id": "date_game", "icon": "??", "label": "Date Game", "vars": [
         {"q": "What game should we play on date night?", "opts": ["Cards", "Ludo", "Chess", "Truth or Dare"]},
         {"q": "Mobile game to play together?", "opts": ["Ludo King", "PUBG", "Uno", "Quiz"]},
+        {"q": "Who wins more when we play games?", "opts": ["Player 1", "Player 2", "Tie Every Time", "Whoever Cheats Cute"]},
+        {"q": "Best game loser penalty?", "opts": ["Buy Ice Cream", "10-Min Massage", "Sing a Song", "Do Dishes"]},
+        {"q": "Funniest party game together?", "opts": ["Dumb Charades", "Pictionary", "20 Questions", "Never Have I Ever"]},
     ]},
-    {"id": "fav_food", "icon": "🍕", "label": "Favorite Food", "vars": [
+    {"id": "fav_food", "icon": "??", "label": "Favorite Food", "vars": [
         {"q": "Favorite food to share?", "opts": ["Pizza", "Biryani", "Pasta", "Ice Cream"]},
         {"q": "Favorite breakfast together?", "opts": ["Pancakes", "Dosa", "Toast", "Fruit"]},
+        {"q": "Best late-night order?", "opts": ["Shawarma", "Burger", "Momos", "Fried Rice"]},
+        {"q": "Best dessert to split?", "opts": ["Sizzling Brownie", "Waffles", "Falooda", "Cheesecake"]},
+        {"q": "Who steals fries from the other's plate?", "opts": ["Player 1", "Player 2", "Both!", "We Order Extra"]},
     ]},
-    {"id": "date_drink", "icon": "☕", "label": "Date Drink", "vars": [
+    {"id": "date_drink", "icon": "?", "label": "Date Drink", "vars": [
         {"q": "Pick a drink for our date:", "opts": ["Coffee", "Tea", "Milkshake", "Juice"]},
         {"q": "Rainy day warm drink?", "opts": ["Masala Chai", "Hot Chocolate", "Latte", "Green Tea"]},
+        {"q": "Best summer cooler together?", "opts": ["Mango Shake", "Mint Mojito", "Tender Coconut", "Cold Coffee"]},
+        {"q": "Morning wake-up drink?", "opts": ["Filter Coffee", "Black Tea", "Milk Coffee", "Warm Water"]},
+        {"q": "Sweetest cafe treat?", "opts": ["Oreo Shake", "Caramel Frappe", "Strawberry Smoothie", "Bubble Tea"]},
     ]},
-    {"id": "movies", "icon": "🎬", "label": "Movies", "vars": [
+    {"id": "movies", "icon": "??", "label": "Movies", "vars": [
         {"q": "Favorite movie genre together?", "opts": ["Romance", "Comedy", "Thriller", "Animation"]},
         {"q": "Best place to watch a movie?", "opts": ["Cinema", "Sofa", "Drive-In", "Bed"]},
+        {"q": "Essential movie snack?", "opts": ["Caramel Popcorn", "Cheese Nachos", "Samosa", "Ice Cream"]},
+        {"q": "Who cries first in an emotional movie?", "opts": ["Player 1", "Player 2", "Both of Us", "Neither"]},
+        {"q": "Best movie night rule?", "opts": ["No Phones", "Pause for Snacks", "Cuddle Blanket", "Rate Out of 10"]},
     ]},
-    {"id": "music", "icon": "🎵", "label": "Music", "vars": [
+    {"id": "music", "icon": "??", "label": "Music", "vars": [
         {"q": "Favorite music vibe together?", "opts": ["Acoustic", "Pop", "Classical", "Lo-Fi"]},
         {"q": "Best place to listen to songs?", "opts": ["Long Drive", "Rooftop", "Balcony", "Headphones"]},
+        {"q": "Who controls the car playlist?", "opts": ["Player 1", "Player 2", "Take Turns", "Whoever Drives"]},
+        {"q": "Best couple song mood?", "opts": ["Slow Romantic", "Dance Beat", "Old Melodies", "Rainy Acoustic"]},
+        {"q": "Who sings louder in the car?", "opts": ["Player 1", "Player 2", "Both Screaming", "Just Hum Along"]},
     ]},
-    {"id": "outfits", "icon": "👗", "label": "Outfits", "vars": [
+    {"id": "outfits", "icon": "??", "label": "Outfits", "vars": [
         {"q": "Matching outfit color?", "opts": ["Black", "Burgundy", "White", "Pastel Pink"]},
         {"q": "Dinner date style?", "opts": ["Traditional", "Casual", "Formal", "Comfy"]},
+        {"q": "Best twinning look?", "opts": ["Matching Hoodies", "Traditional Ethnic", "Denim & White", "Party Glam"]},
+        {"q": "Who takes longer to pick clothes?", "opts": ["Player 1", "Player 2", "Equal Time", "Always Late Together"]},
+        {"q": "Favorite accessory on each other?", "opts": ["Watch", "Sunglasses", "Ring", "Perfume"]},
     ]},
-    {"id": "flowers", "icon": "🌹", "label": "Flowers", "vars": [
+    {"id": "flowers", "icon": "??", "label": "Flowers", "vars": [
         {"q": "Flower that suits us best?", "opts": ["Red Rose", "Sunflower", "Jasmine", "Tulip"]},
         {"q": "Sweetest surprise gift?", "opts": ["Flowers", "Love Note", "Watch", "Chocolate"]},
+        {"q": "Best occasion for surprise flowers?", "opts": ["Random Tuesday", "Birthday", "Anniversary", "After a Fight"]},
+        {"q": "Best small daily gift?", "opts": ["Favorite Snack", "Cute Keychain", "Voice Note", "Coffee"]},
+        {"q": "Favorite romantic color theme?", "opts": ["Rose & Gold", "Burgundy & Cream", "Lavender", "Peach"]},
     ]},
-    {"id": "dream_home", "icon": "🏡", "label": "Dream Home", "vars": [
+    {"id": "dream_home", "icon": "??", "label": "Dream Home", "vars": [
         {"q": "Where should our dream home be?", "opts": ["By the Sea", "In the Hills", "Quiet Village", "Big City"]},
         {"q": "Favorite room to decorate?", "opts": ["Living Room", "Kitchen", "Balcony", "Bedroom"]},
+        {"q": "Must-have in our home?", "opts": ["Balcony Swing", "Coffee Corner", "Big Sofa", "Fairy Lights"]},
+        {"q": "Who will cook more at home?", "opts": ["Player 1", "Player 2", "Cook Together", "Order In Often"]},
+        {"q": "Pet for our dream home?", "opts": ["Golden Retriever", "Fluffy Cat", "Both!", "Fish Tank"]},
     ]},
-    {"id": "weekend", "icon": "🏖️", "label": "Weekend", "vars": [
+    {"id": "weekend", "icon": "???", "label": "Weekend", "vars": [
         {"q": "Best weekend plan?", "opts": ["Beach Walk", "Long Drive", "Cozy Home", "Shopping"]},
         {"q": "Sunday evening vibe?", "opts": ["Street Food", "Park Bench", "Cooking", "Stargazing"]},
+        {"q": "Saturday morning wake-up?", "opts": ["Sleep Till Noon", "Early Breakfast", "Gym/Walk", "Cuddle in Bed"]},
+        {"q": "Best spontaneous plan?", "opts": ["Midnight Ice Cream", "Random Train Ride", "Movie Marathon", "Photo Walk"]},
+        {"q": "Sunday dinner mood?", "opts": ["Homemade Special", "Fancy Restaurant", "Street Food", "Pizza in Bed"]},
     ]},
-    {"id": "anniversary", "icon": "🕯️", "label": "Anniversary", "vars": [
+    {"id": "anniversary", "icon": "???", "label": "Anniversary", "vars": [
         {"q": "Anniversary celebration?", "opts": ["Candlelight Dinner", "Hill Station", "Movie Night", "Picnic"]},
         {"q": "Best keepsake?", "opts": ["Photo Album", "Rings", "Love Letter", "Trip"]},
+        {"q": "Best anniversary surprise?", "opts": ["Video Montage", "Rooftop Dinner", "Midnight Cake", "Matching Rings"]},
+        {"q": "Who remembers dates better?", "opts": ["Player 1", "Player 2", "Both!", "Calendar Saves Us"]},
+        {"q": "Best 10-year anniversary dream?", "opts": ["World Trip", "Renew Vows", "Beach Villa", "Big Family Party"]},
     ]},
-    {"id": "say_sorry", "icon": "🤍", "label": "Saying Sorry", "vars": [
+    {"id": "say_sorry", "icon": "??", "label": "Saying Sorry", "vars": [
         {"q": "Fastest way to say sorry?", "opts": ["Warm Hug", "Cute Text", "Food Treat", "Voice Call"]},
         {"q": "Cheers us up fastest?", "opts": ["Laughter", "Holding Hands", "Ice Cream", "Song"]},
+        {"q": "Who says sorry first usually?", "opts": ["Player 1", "Player 2", "Whoever Was Wrong", "Both Laugh It Off"]},
+        {"q": "Best peace offering?", "opts": ["Chocolate", "Biryani", "Forehead Kiss", "Funny Meme"]},
+        {"q": "How long do our fights last?", "opts": ["5 Minutes", "1 Hour", "Never Sleep Angry", "Forget Why We Fought"]},
     ]},
-    {"id": "midnight", "icon": "🌙", "label": "Midnight", "vars": [
+    {"id": "midnight", "icon": "??", "label": "Midnight", "vars": [
         {"q": "Best midnight craving together?", "opts": ["Maggi", "Ice Cream", "Tea & Snacks", "Pizza"]},
         {"q": "Midnight talk topic?", "opts": ["Future Dreams", "Funny Memories", "Childhood", "Travel"]},
+        {"q": "Who stays awake later?", "opts": ["Player 1", "Player 2", "Both Night Owls", "Both Sleep Early"]},
+        {"q": "Best 2 AM vibe?", "opts": ["Balcony Breeze", "Deep Voice Call", "Eating Snacks", "Watching Reels"]},
+        {"q": "First thing to do at midnight on birthday?", "opts": ["Call at 12:00", "Surprise Cake", "Long Paragraph", "Video Call"]},
     ]},
 ]
 
@@ -178,6 +256,30 @@ R4_SCENARIOS = [
     {"id": 14, "q": "If I hear a strange noise at night?", "opts": ["Hide Under Blanket", "Send You to Check", "Turn On All Lights", "Freeze Like a Statue"]},
     {"id": 15, "q": "If I try to cook something new and fail?", "opts": ["Call It 'Fusion Food'", "Order Takeout", "Laugh Till I Cry", "Feed It to You First"]},
     {"id": 16, "q": "If my alarm rings 5 times in the morning?", "opts": ["Snooze All 5", "Wake Up Grumpy", "Check Phone First", "Jump Out Late"]},
+    {"id": 17, "q": "If a waiter says 'Enjoy your meal' and I say 'You too!'?", "opts": ["Hide My Face", "Laugh Out Loud", "Pretend Nothing Happened", "Never Return There"]},
+    {"id": 18, "q": "If you surprise me with my favorite food?", "opts": ["Happy Dance", "Hug You Tight", "Eat Before Photo", "Click 10 Photos First"]},
+    {"id": 19, "q": "If I see a cute puppy on the street?", "opts": ["Stop Everything to Pet", "Baby Voice Mode", "Say 'Can We Keep It?'", "Wave From Afar"]},
+    {"id": 20, "q": "If we argue over where to eat?", "opts": ["Say 'You Decide' 5 Times", "Flip a Coin", "Pick Biryani/Pizza", "Go to Nearest Place"]},
+    {"id": 21, "q": "If I drop my phone on my face in bed?", "opts": ["Say 'Ouch!' Loudly", "Drop It Again", "Lock Phone & Sleep", "Laugh at Myself"]},
+    {"id": 22, "q": "If my favorite song comes on at a wedding?", "opts": ["Drag You to Dance", "Sing Full Volume", "Record Video", "Vibe From Chair"]},
+    {"id": 23, "q": "If I get caught singing in the shower?", "opts": ["Sing Louder", "Go Silent Instantly", "Blame the Speaker", "Laugh Embarrassed"]},
+    {"id": 24, "q": "If we miss our bus or train by 10 seconds?", "opts": ["Stare in Shock", "Laugh & Grab Tea", "Blame Each Other Cute", "Run After It"]},
+    {"id": 25, "q": "If I accidentally like someone's 3-year-old photo?", "opts": ["Unlike in Panic", "Throw Phone Away", "Tell You Immediately", "Block & Pretend"]},
+    {"id": 26, "q": "If you tickle me non-stop?", "opts": ["Laugh & Beg Stop", "Tickle Back Harder", "Roll Off Bed", "Fake Cry"]},
+    {"id": 27, "q": "If I forget my wallet at home?", "opts": ["Give Cute Puppy Eyes", "Use UPI Fast", "Promise Double Treat", "Panic & Check Pockets"]},
+    {"id": 28, "q": "If a baby stares at me in public?", "opts": ["Make Funny Faces", "Wave Hello", "Smile Shyly", "Hide Behind You"]},
+    {"id": 29, "q": "If my hair gets ruined by wind right before a photo?", "opts": ["Use Hand as Comb", "Go Full Messy Mode", "Demand 20 Retakes", "Wear Hoodie Cap"]},
+    {"id": 30, "q": "If I get a weird spam call?", "opts": ["Hang Up Fast", "Prank Them Back", "Hand Phone to You", "Ignore & Mute"]},
+    {"id": 31, "q": "If I accidentally spill coffee on my shirt?", "opts": ["Blame Gravity", "Wash & Use Dryer", "Cover With Jacket", "Laugh & Move On"]},
+    {"id": 32, "q": "If you beat me in Ludo/Uno?", "opts": ["Demand Rematch", "Say 'You Cheated!'", "Dramatic Pout", "Flip the Board"]},
+    {"id": 33, "q": "If someone asks 'When is the wedding?'", "opts": ["Blush & Smile", "Give Funny Answer", "Look at You", "Change the Topic"]},
+    {"id": 34, "q": "If I see a huge spider in the bathroom?", "opts": ["Run Out Screaming", "Call You Hero", "Use Long Broom", "Lock Door Forever"]},
+    {"id": 35, "q": "If we're watching a horror movie at night?", "opts": ["Cover Eyes & Peek", "Hold Your Arm Tight", "Laugh at Ghost", "Switch to Comedy"]},
+    {"id": 36, "q": "If I wake up at 3 AM thirsty?", "opts": ["Drink & Crash", "Check Phone Time", "Wake You Too", "Raid Fridge"]},
+    {"id": 37, "q": "If I get a gift I didn't expect?", "opts": ["Cry Happy Tears", "Jump With Joy", "Smile Shyly", "Say 'Why Did You Spend!'"]},
+    {"id": 38, "q": "If I try to take a serious selfie with you?", "opts": ["Make Weird Face", "Smile Sweetly", "Kiss Your Cheek", "Ruin It on Purpose"]},
+    {"id": 39, "q": "If our food order arrives wrong?", "opts": ["Eat It Anyway", "Politely Replace", "Complain to You", "Swap Plates With You"]},
+    {"id": 40, "q": "If you say 'We need to talk' as a joke?", "opts": ["Heart Stops 2 Secs", "Say 'What Did I Do?'", "Know It's a Prank", "Call Immediately"]},
 ]
 
 R5_POOL = [
@@ -196,4 +298,24 @@ R5_POOL = [
     {"id": 13, "q": "What kind of future moment excites me most?", "opts": ["Our Own Home", "Traveling Together", "Quiet Mornings", "Growing Together"]},
     {"id": 14, "q": "What small habit of yours melts my heart?", "opts": ["Your Smile", "Your Voice", "Remembering Little Things", "Your Care"]},
     {"id": 15, "q": "What keeps our love strong?", "opts": ["Open Communication", "Patience", "Laughter", "Never Giving Up"]},
+    {"id": 16, "q": "What do I miss most when we're apart?", "opts": ["Your Laugh", "Your Hugs", "Random Talks", "Just Being Near You"]},
+    {"id": 17, "q": "When I go quiet, what do I usually need?", "opts": ["Space First, Then Hug", "Gentle Question", "Funny Distraction", "Holding My Hand"]},
+    {"id": 18, "q": "What makes me feel proud of us?", "opts": ["Solving Fights Together", "Supporting Dreams", "Staying Loyal", "Growing Happier"]},
+    {"id": 19, "q": "What promise matters most to me?", "opts": ["Never Hide Things", "Always Communicate", "Stand Together Always", "Keep Date Nights Alive"]},
+    {"id": 20, "q": "What kind of compliment makes me blush?", "opts": ["About My Smile", "About My Efforts", "Calling Me Yours", "Telling Me I'm Cute"]},
+    {"id": 21, "q": "What makes a normal day feel romantic?", "opts": ["Surprise Call", "Sharing Sunset", "Holding Hands Walking", "Goodnight Voice Note"]},
+    {"id": 22, "q": "How do I feel when you remember tiny details?", "opts": ["Deeply Loved", "Truly Heard", "Super Special", "Want to Hug You"]},
+    {"id": 23, "q": "What is my favorite part of our story?", "opts": ["How We Met", "Late-Night Chats", "Our First Date", "How Comfortable We Are"]},
+    {"id": 24, "q": "What helps me sleep peacefully?", "opts": ["Saying Goodnight", "Knowing You're Okay", "Warm Blanket & Rain", "Hearing Your Voice"]},
+    {"id": 25, "q": "What do I wish we do more often?", "opts": ["Go on Long Walks", "Take More Photos", "Cook Together", "Talk Without Phones"]},
+    {"id": 26, "q": "What makes me trust someone completely?", "opts": ["Matching Words & Actions", "Zero Secrets", "Loyalty in Hard Times", "Kindness to Others"]},
+    {"id": 27, "q": "When I'm overthinking, what calms me?", "opts": ["Your Reassurance", "Facts & Calm Talk", "A Tight Hug", "Changing the Vibe"]},
+    {"id": 28, "q": "What kind of old couple do I hope we become?", "opts": ["Always Laughing", "Holding Hands at 80", "Traveling Together", "Teasing Each Other"]},
+    {"id": 29, "q": "What makes me feel chosen every day?", "opts": ["Making Time for Me", "Checking In", "Defending Me", "Showing Affection"]},
+    {"id": 30, "q": "What is my biggest wish for us this year?", "opts": ["More Trips", "Zero Big Fights", "Achieving Goals Together", "More Quality Time"]},
+    {"id": 31, "q": "What sound of yours do I love most?", "opts": ["Your Real Laugh", "Sleepy Morning Voice", "Excited Talking", "Saying My Name"]},
+    {"id": 32, "q": "What makes a gift priceless to me?", "opts": ["Effort Behind It", "Personal Meaning", "Handwritten Card", "Surprise Timing"]},
+    {"id": 33, "q": "How do I know we're meant for each other?", "opts": ["Easy Silence Together", "Same Weird Humor", "Mutual Respect", "Always Coming Back"]},
+    {"id": 34, "q": "What is my favorite way to spend 10 free minutes with you?", "opts": ["Quick Hug & Talk", "Sharing Tea", "Sending Funny Reels", "Planning Next Date"]},
+    {"id": 35, "q": "What do I want you to never forget?", "opts": ["I'm Always On Your Team", "You Make Me Happy", "I Appreciate You", "I Love You Deeply"]},
 ]

@@ -25,9 +25,13 @@ def _gen_code():
 
 
 def _unseen_pool(pool, used_ids, min_needed):
-    avail = [q for q in pool if q["id"] not in used_ids]
+    used_set = set(used_ids or [])
+    avail = [dict(q, opts=random.sample(q["opts"], len(q["opts"]))) for q in pool if q["id"] not in used_set]
+    random.shuffle(avail)
     if len(avail) < min_needed:
-        avail = list(pool)
+        used_items = [dict(q, opts=random.sample(q["opts"], len(q["opts"]))) for q in pool if q["id"] in used_set]
+        random.shuffle(used_items)
+        avail.extend(used_items[: max(0, min_needed - len(avail))])
     return avail
 
 
@@ -236,12 +240,22 @@ def r2_pick(request, code):
     room, role = _get_player_room(request, code)
     if not room or role != room.r1_winner:
         return JsonResponse({"error": "Only the Round 1 winner picks Round 2 options."}, status=403)
-    card_ids = _body(request).get("card_ids", [])
-    if len(card_ids) != 10:
-        return JsonResponse({"error": "Pick exactly 10 option cards."}, status=400)
+    payload = _body(request)
+    card_ids = payload.get("card_ids", [])
+    custom_qs = payload.get("custom_questions", [])
+    if len(card_ids) + len(custom_qs) != 10:
+        return JsonResponse({"error": "Pick exactly 10 option cards/questions."}, status=400)
 
     used = set(room.used_r2_keys)
     chosen_qs = []
+    for cq in custom_qs:
+        q_txt = (cq.get("q") or "").strip()
+        opts = [o.strip() for o in cq.get("opts", []) if o and o.strip()]
+        if not q_txt or len(opts) < 2:
+            return JsonResponse({"error": "Invalid custom question."}, status=400)
+        random.shuffle(opts)
+        chosen_qs.append({"q": q_txt, "opts": opts[:4]})
+
     for cid in card_ids:
         card = next((c for c in R2_OPTION_CARDS if c["id"] == cid), None)
         if not card:
@@ -251,7 +265,9 @@ def r2_pick(request, code):
             pool = [{"q": v["q"], "opts": v["opts"], "key": f"{cid}:{i}"} for i, v in enumerate(card["vars"])]
         pick = random.choice(pool)
         used.add(pick["key"])
-        chosen_qs.append({"q": pick["q"], "opts": pick["opts"]})
+        opts_shuffled = list(pick["opts"])
+        random.shuffle(opts_shuffled)
+        chosen_qs.append({"q": pick["q"], "opts": opts_shuffled})
 
     room.used_r2_keys = list(used)
     room.r2_questions = chosen_qs
@@ -389,13 +405,19 @@ def r5_pick(request, code):
     room, role = _get_player_room(request, code)
     if not room or role != "p1":
         return JsonResponse({"error": "Player 1 picks the 5 Round 5 questions."}, status=403)
-    q_ids = _body(request).get("question_ids", [])
-    if len(q_ids) != 5:
-        return JsonResponse({"error": "Pick 5 emotional questions."}, status=400)
-
-    qs = [q for q in R5_POOL if q["id"] in q_ids][:5]
+    payload = _body(request)
+    q_ids = payload.get("question_ids", [])
+    custom_qs = payload.get("custom_questions", [])
+    qs = [dict(q, opts=random.sample(q["opts"], len(q["opts"]))) for q in R5_POOL if q["id"] in q_ids]
+    for cq in custom_qs:
+        q_txt = (cq.get("q") or "").strip()
+        opts = [o.strip() for o in cq.get("opts", []) if o and o.strip()]
+        if q_txt and len(opts) >= 2:
+            random.shuffle(opts)
+            qs.append({"id": cq.get("id") or f"r5_c_{random.randint(1000,9999)}", "q": q_txt, "opts": opts[:4]})
+    qs = qs[:5]
     if len(qs) != 5:
-        return JsonResponse({"error": "Invalid question selection."}, status=400)
+        return JsonResponse({"error": "Pick 5 emotional questions."}, status=400)
 
     room.used_r5_ids = list(set(room.used_r5_ids) | set(q_ids))
     room.r5_questions = qs

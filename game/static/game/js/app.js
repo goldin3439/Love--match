@@ -13,19 +13,61 @@ const app = {
   r1OwnItems: [],
   r1Guess: [],
   r2SelIds: [],
+  r2Custom: [],
   r2Ans: [],
   r3HideScene: "bedroom",
   r3HideSpot: "Red Shirt",
   r3CluesShown: 0,
   r3PickedSpot: "",
   r4SelIds: [],
+  r4Custom: [],
   r4Step: "pick",
   r4OwnItems: [],
   r4Guess: [],
   r5SelIds: [],
+  r5Custom: [],
   r5OwnAns: [],
-  r5Guess: []
+  r5Guess: [],
+  usedDecoys: []
 };
+
+const DECOY_BANK = {
+  r1: ["Coffee & Chill", "Long Drive", "Movie Night", "Warm Hug", "Biryani", "Ice Cream", "Music", "Beach Walk", "Reading", "Surprise Gift", "Chocolate", "Morning Tea", "Late-Night Talk", "Road Trip", "Comedy Show", "Red Rose", "Homemade Food", "Stargazing"],
+  r2: ["Beach Resort", "Mountain Cabin", "Candlelight Dinner", "Long Drive", "Cozy Home", "Movie Marathon", "Ice Cream Date", "Street Food", "Surprise Trip", "Coffee Date", "Board Games", "Sunset Walk", "Cooking Together", "Matching Outfits", "Love Letter", "Midnight Snacks"],
+  r4: ["Laugh Out Loud", "Run Away Fast", "Call You Immediately", "Pretend Nothing Happened", "Blame Someone Else", "Take a Funny Selfie", "Order Pizza Quietly", "Make a Meme", "Dance It Off", "Hide Under Blanket", "Dramatic Gasp", "Give Puppy Eyes", "Ask for a Hug", "Start Singing Loudly", "Demand a Rematch", "Smile & Walk Away"],
+  r5: ["Warm Tight Hug", "Listening Quietly", "Honest Talk", "Holding Hands", "Quality Time", "Sweet Voice Note", "Remembering Little Things", "Patience & Care", "Surprise Check-In", "Sharing Laughter", "Being Present", "Never Giving Up", "Handwritten Note", "Quiet Cuddles", "Going for a Walk", "Supporting Dreams"]
+};
+
+function buildAutoOptions(realAns, roundKey) {
+  const bank = DECOY_BANK[roundKey] || DECOY_BANK.r1;
+  const cleanReal = realAns.trim().toLowerCase();
+  let avail = bank.filter(d => d.toLowerCase() !== cleanReal && !app.usedDecoys.includes(d.toLowerCase()));
+  if (avail.length < 3) {
+    app.usedDecoys = [];
+    avail = bank.filter(d => d.toLowerCase() !== cleanReal);
+  }
+  const picked = [...avail].sort(() => Math.random() - 0.5).slice(0, 3);
+  picked.forEach(d => app.usedDecoys.push(d.toLowerCase()));
+  return [realAns.trim(), ...picked].sort(() => Math.random() - 0.5);
+}
+
+function addCustomCreator(container, placeholderQ, placeholderA, roundKey, onAdd) {
+  const customBox = el("div", "box");
+  customBox.appendChild(el("label", "", "+ Add Custom Question (Type 1 Answer ? 3 Other Options Auto-Generated)"));
+  const cq = el("input"); cq.type = "text"; cq.placeholder = placeholderQ;
+  const cAns = el("input"); cAns.type = "text"; cAns.placeholder = placeholderA;
+  const cAdd = el("button", "mini-btn", "Add Question (Auto 4 Options) ?"); cAdd.type = "button";
+  cAdd.addEventListener("click", () => {
+    const qText = cq.value.trim();
+    const aText = cAns.value.trim();
+    if (!qText || !aText) return setErr("Enter both a question and your 1 real answer.");
+    const opts = buildAutoOptions(aText, roundKey);
+    cq.value = ""; cAns.value = "";
+    onAdd(qText, aText, opts);
+  });
+  customBox.append(cq, cAns, cAdd);
+  container.appendChild(customBox);
+}
 
 function getCookie(name) {
   const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
@@ -551,7 +593,7 @@ function renderR4Setup(st) {
       if (app.r4OwnItems.some(x => !x.real)) return setErr("Pick a reaction for all 5 scenarios.");
       try {
         const nextSt = await api(`/api/room/${app.code}/r4/setup/`, "POST", { items: app.r4OwnItems });
-        app.r4Step = "pick"; app.r4SelIds = [];
+        app.r4Step = "pick"; app.r4SelIds = []; app.r4Custom = [];
         handleState(nextSt);
       } catch (e) { setErr(e.message); }
     });
