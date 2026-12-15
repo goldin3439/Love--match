@@ -231,3 +231,22 @@ input[type="text"][readonly] { background: #fff6f8; font-weight: 700; color: var
 .breakdown-row:last-child { border-bottom: none; }
 .note-quote { background: #fff6f8; border-left: 4px solid var(--rose); border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-style: italic; }
 .error-msg { color: #b00020; font-size: 0.86rem; margin-top: 8px; text-align: center; min-height: 18px; }
+.music-pill {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 30, 58, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--burgundy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.music-pill.playing {
+  background: var(--burgundy);
+  color: #fff;
+  border-color: var(--burgundy);
+}

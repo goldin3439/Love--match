@@ -866,3 +866,87 @@ function spawnHearts() {
 }
 
 spawnHearts();
+
+// ====== ROMANTIC BACKGROUND MUSIC ======
+const bgMusic = {
+  ctx: null,
+  timer: null,
+  playing: false,
+  userMuted: false,
+  step: 0,
+  notes: [
+    523.25, 659.25, 783.99, 987.77,
+    440.00, 523.25, 659.25, 783.99,
+    349.23, 440.00, 523.25, 659.25,
+    392.00, 493.88, 587.33, 659.25
+  ]
+};
+
+function playSoftNote(freq) {
+  if (!bgMusic.ctx || !bgMusic.playing) return;
+  const now = bgMusic.ctx.currentTime;
+  const osc = bgMusic.ctx.createOscillator();
+  const gain = bgMusic.ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+  osc.connect(gain);
+  gain.connect(bgMusic.ctx.destination);
+  osc.start(now);
+  osc.stop(now + 1.4);
+}
+
+function updateMusicBtn() {
+  const btn = document.getElementById("btn-music");
+  if (!btn) return;
+  btn.classList.toggle("playing", bgMusic.playing);
+  btn.setAttribute("aria-pressed", bgMusic.playing ? "true" : "false");
+  btn.textContent = bgMusic.playing ? "?? Music: On" : "?? Music: Off";
+}
+
+function startBgMusic() {
+  if (bgMusic.playing) return;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!bgMusic.ctx) bgMusic.ctx = new AudioCtx();
+  if (bgMusic.ctx.state === "suspended") bgMusic.ctx.resume();
+  bgMusic.playing = true;
+  updateMusicBtn();
+  playSoftNote(bgMusic.notes[bgMusic.step % bgMusic.notes.length]);
+  bgMusic.step++;
+  if (bgMusic.timer) clearInterval(bgMusic.timer);
+  bgMusic.timer = setInterval(() => {
+    playSoftNote(bgMusic.notes[bgMusic.step % bgMusic.notes.length]);
+    bgMusic.step++;
+  }, 680);
+}
+
+function stopBgMusic() {
+  bgMusic.playing = false;
+  if (bgMusic.timer) {
+    clearInterval(bgMusic.timer);
+    bgMusic.timer = null;
+  }
+  updateMusicBtn();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("btn-music");
+  if (btn) {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (bgMusic.playing) {
+        bgMusic.userMuted = true;
+        stopBgMusic();
+      } else {
+        bgMusic.userMuted = false;
+        startBgMusic();
+      }
+    });
+  }
+  document.addEventListener("pointerdown", () => {
+    if (!bgMusic.playing && !bgMusic.userMuted) startBgMusic();
+  }, { once: true });
+});
